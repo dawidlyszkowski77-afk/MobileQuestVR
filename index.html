@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101522">
+  <title>Mobile Quest VR</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <div id="view"></div>
+    <div id="hud">
+      <header>
+        <div class="brand"><span class="brand-mark">◈</span><span>Mobile Quest <b>VR</b></span></div>
+        <span id="sensor-status" class="status">ŻYROSKOP: OCZEKUJE</span>
+      </header>
+
+      <section id="welcome" class="glass">
+        <div class="eyebrow">MOBILE VR EXPERIENCE · ETAP 1</div>
+        <h1>Witaj w swoim<br><span>wirtualnym świecie.</span></h1>
+        <p>Załóż gogle Cardboard, obróć telefon poziomo i uruchom tryb VR.</p>
+        <div class="actions">
+          <button id="start-motion" class="primary">Włącz śledzenie głowy</button>
+          <button id="enter-vr" class="secondary">Tryb VR</button>
+        </div>
+        <div class="hint">Wskazówka: zezwól przeglądarce na dostęp do czujników ruchu.</div>
+      </section>
+
+      <nav id="toolbar" class="glass">
+        <button id="vr-toggle">◫ <span>Tryb VR</span></button>
+        <button id="recenter">◎ <span>Wycentruj</span></button>
+        <button id="settings-toggle">⚙ <span>Ustawienia</span></button>
+      </nav>
+
+      <section id="settings" class="glass hidden">
+        <div class="panel-heading"><h2>Ustawienia obrazu</h2><button id="close-settings" aria-label="Zamknij">✕</button></div>
+        <label>Rozstaw obrazu (IPD) <output id="ipd-value">63 mm</output>
+          <input id="ipd" type="range" min="50" max="75" value="63">
+        </label>
+        <label>Pole widzenia (FOV) <output id="fov-value">90°</output>
+          <input id="fov" type="range" min="60" max="110" value="90">
+        </label>
+        <p class="small">Ustawienia są zapisywane lokalnie w tej przeglądarce.</p>
+      </section>
+
+      <div id="vr-help" class="vr-help hidden">Dopasuj gogle i patrz dookoła. Dotknij ekranu, aby wycentrować.</div>
+      <div id="toast" role="status"></div>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
